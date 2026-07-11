@@ -1,44 +1,24 @@
-Name:		texlive-l3backend
-Version:	71991
+%global tl_name l3backend
+%global tl_revision 78544
+
+Name:		texlive-%{tl_name}
+Version:	%{tl_revision}
 Release:	1
 Summary:	LaTeX3 backend drivers
 Group:		Publishing
-URL:		https://www.ctan.org/tex-archive/macros/latex/contrib/l3backend
+URL:		https://www.ctan.org/tex-archive/macros/latex/required/l3backend
 License:	lppl1.3c
-Source0:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.r%{version}.tar.xz
-Source1:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.doc.r%{version}.tar.xz
-Source2:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.source.r%{version}.tar.xz
+Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.r%{tl_revision}.tar.xz
+Source1:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.doc.r%{tl_revision}.tar.xz
+Source2:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.source.r%{tl_revision}.tar.xz
 BuildArch:	noarch
-BuildRequires:	texlive-tlpkg
-Requires(pre):	texlive-tlpkg
-Requires(post):	texlive-kpathsea
+BuildSystem:	texlive
+Provides:	texlive(%{tl_name}) = %{tl_revision}
 
 %description
-This package forms parts of expl3, and contains the code used
-to interface with backends (drivers) across the expl3 codebase.
-The functions here are defined differently depending on the
-engine in use. As such, these are distributed separately from
-l3kernel to allow this code to be updated on an independent
-schedule.
+This package forms parts of expl3, and contains the code used to
+interface with backends (drivers) across the expl3 codebase. The
+functions here are defined differently depending on the engine in use.
+As such, these are distributed separately from l3kernel to allow this
+code to be updated on an independent schedule.
 
-%prep
-%setup -c -a1 -a2
-%autopatch -p1
-
-%build
-
-%install
-rm -rf tlpkg
-mkdir -p %{buildroot}%{_texmfdistdir}
-cp -a * %{buildroot}%{_texmfdistdir}
-
-%files
-%doc %{_texmfdistdir}/source/latex/l3backend
-%{_texmfdistdir}/tex/latex/l3backend
-%{_texmfdistdir}/dvips/l3backend
-%doc %{_texmfdistdir}/doc/latex/l3backend
-
-%post -p %{_sbindir}/texlive.post
-
-%postun
-[ "$1" -eq 0 ] && %{_sbindir}/texlive.post
