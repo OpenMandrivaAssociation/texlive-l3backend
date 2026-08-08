@@ -1,5 +1,5 @@
 %global tl_name l3backend
-%global tl_revision 78544
+%global tl_revision 79882
 
 Name:		texlive-%{tl_name}
 Version:	%{tl_revision}
