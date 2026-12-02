@@ -6,7 +6,7 @@ Version:	%{tl_revision}
 Release:	1
 Summary:	LaTeX3 backend drivers
 Group:		Publishing
-URL:		https://www.ctan.org/tex-archive/macros/latex/required/l3backend
+URL:		https://ctan.org/pkg/l3backend
 License:	lppl1.3c
 Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.r%{tl_revision}.tar.xz
 Source1:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/l3backend.doc.r%{tl_revision}.tar.xz
